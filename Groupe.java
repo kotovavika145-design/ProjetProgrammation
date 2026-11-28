@@ -11,34 +11,42 @@ public class Groupe {
 	//Consructeur
 	public Groupe(int n) {
 		personnes = new ArrayList<Personne>();
+		//on crée n personnes nommées par les lettres de l'alphabet
 		for (int i = 0; i < n; i++) {
 			personnes.add(new Personne(String.valueOf((char) ('A' + i)), n));
 		}
 	}
 	
-	//Méthode
+	//Méthodes
+	//Ajoute une relation entre deux personnes
 	public void ajouterRelation(Personne a, Personne b) {
 		a.ajouterEnnemi(b);
 		b.ajouterEnnemi(a);
 	}
-	
+
+	//Recherche une personne à partir de son nom
 	public Personne recherchePersonne(String nom) {
+		//on parcourt le groupe pour trouver la personne recherchée
 		for(Personne p : personnes) {
 			if(p.getNom().equals(nom)) {
 				return p;
 			}
 		}
-		Personne g=null;
+		//Si aucune personne ne correspond au nom, on retourne null
+		Personne g=null; 
 		System.out.println("La personne nommée "+nom+" n'a pas été trouvée.");
 		return g;
 	}
-	
+
+	//Retourne la personne située à l'indice a
 	public Personne getPersonne(int a) {
 		return personnes.get(a);
 	}
-	
+
+	//Calcule le nombre de personnes jalouses
 	public int nombreJalouses() {
 		int nb=0;
+		//Chaque personne jalouse est comptée une seule fois
 		for(Personne p : personnes) {
 			if(p.estJalouse()) {
 				nb++;
@@ -46,19 +54,23 @@ public class Groupe {
 		}
 		return nb;
 	}
-	
+
+	//Retourne le nombre de personnes dans le groupe
 	public int getTaille() {
 		return personnes.size();
 	}
-	
+
+	//Affiche l'affectation actuelle des chambres
 	public void afficherAffectations() {
 		for(Personne p : personnes) {
 			System.out.println(p.getNom() + " : " + p.getChambre());
 		}
 	}
-	
+
+	//Retourne les noms des personnes sans préférences renseignées
 	public String personnesSansPreferences() {
 		String res = "";
+		//on rassemble les noms des personnes dont les préférences sont absentes
 		for (Personne p : personnes) {
 			if (!p.aDesPreferences()) {
 				res += p.getNom() + " ";
