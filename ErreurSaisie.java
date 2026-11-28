@@ -1,13 +1,13 @@
 package up.mi.jgm.Partie1;
 import java.util.Scanner;
 
-/* Classe utilitaire permettant de vérifier les saisies utilisateur.*/
+// Classe utilitaire permettant de vérifier les saisies utilisateur.
 public class ErreurSaisie {  
-  /* Constructeur*/
+  // Constructeur
   private ErreurSaisie(){
   }
 
-  /* Lit un entier compris entre deux bornes incluses.*/
+  // Lit un entier compris entre deux bornes incluses.
   public static int lireEntier(Scanner sc, int min, int max){
         while (true){
             try {
@@ -22,7 +22,7 @@ public class ErreurSaisie {
         }
     }
 
-  /* Vérifie que deux personnes existent et sont distinctes.*/
+  // Vérifie que deux personnes existent et sont distinctes.
   public static boolean verifierPersonnes(Personne a, Personne b){
         if (a == null || b == null){
             return false;
@@ -34,7 +34,7 @@ public class ErreurSaisie {
         return true;
     }
 
-  /*Vérifie et convertit les préférences saisies.*/
+  // Vérifie et convertit les préférences saisies.
   public static int[] verifierPreferences(String[] mots, int n){
     if (mots.length - 1 != n){
       System.out.println("Il faut donner exactement " + n + " chambres.");
