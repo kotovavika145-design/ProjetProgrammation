@@ -8,6 +8,7 @@ public class ErreurSaisie {
   }
 
   // Lit un entier compris entre deux bornes incluses.
+  // return entier valide saisi par l'utilisateur
   public static int lireEntier(Scanner sc, int min, int max){
         while (true){
             try {
@@ -23,6 +24,7 @@ public class ErreurSaisie {
     }
 
   // Vérifie que deux personnes existent et sont distinctes.
+  // return true si les deux personnes sont valides
   public static boolean verifierPersonnes(Personne a, Personne b){
         if (a == null || b == null){
             return false;
@@ -34,7 +36,8 @@ public class ErreurSaisie {
         return true;
     }
 
-  // Vérifie et convertit les préférences saisies.
+  // Vérifie et convertit les préférences saisies - le nombre, la validité et l'unicité des chambres
+  // return tableau des préférences ou null si la saisie est incorrecte
   public static int[] verifierPreferences(String[] mots, int n){
     if (mots.length - 1 != n){
       System.out.println("Il faut donner exactement " + n + " chambres.");
