@@ -2,6 +2,7 @@ package up.mi.jgm.Partie1;
 
 import java.util.Scanner;
 
+//Classe permettant de gérer les menus du programme.
 public class Menu {
 	
 	//Attributs
@@ -15,7 +16,8 @@ public class Menu {
 	}
 	
 	//Méthodes
-	
+
+	// Affiche le menu de configuration du groupe.
 	public void afficherMenu1(Scanner sc) {
 		int choix=0;
 		while(choix!=3) {
@@ -24,7 +26,7 @@ public class Menu {
 			System.out.println("2. Ajouter les préférences d'une personne");
 			System.out.println("3. Fin");
 			System.out.println("Votre réponse : ");
-			choix=Integer.parseInt(sc.nextLine());
+			choix=ErreurSaisie.lireEntier(sc, 1, 3);
 			switch(choix) {
 			case 1 :
 				Personne a,b;
@@ -35,7 +37,7 @@ public class Menu {
 				System.out.print("Entrez le nom de la deuxième personne (qu'elle déteste) : ");
 				nom=sc.nextLine();
 				b=groupe.recherchePersonne(nom);
-				if(a!=null && b!=null) {
+				if(ErreurSaisie.verifierPersonnes(a,b)) {
 					groupe.ajouterRelation(a, b);
 				}
 				break;
@@ -48,15 +50,13 @@ public class Menu {
 					System.out.println("Préférences absentes ou incomplètes pour : " + manquants);
 					choix = 0; // on reste dans le menu
 				}
-				break;
-			default :
-				System.out.println("Le numéro entré ne correspond pas au menu");
-				
+				break;				
 			}
 		}
 			
 	}
-	
+
+	// Affiche le menu de gestion des affectations.
 	public void afficherMenu2(Scanner sc) {
 		int choix=0;
 		affectation.affectationNaive();
@@ -67,7 +67,7 @@ public class Menu {
 			System.out.println("2. Afficher le nombre de personnes jalouses");
 			System.out.println("3. Fin");
 			System.out.println("Votre réponse : ");
-			choix=Integer.parseInt(sc.nextLine());
+			choix=ErreurSaisie.lireEntier(sc, 1, 3);
 			switch(choix) {
 			case 1 :
 				affectation.echangerChambre(sc);
@@ -76,10 +76,7 @@ public class Menu {
 				System.out.println("Il y a "+ groupe.nombreJalouses() + " personnes jalouses");
 				break;
 			case 3 :
-				break;
-			default :
-				System.out.println("Le numéro entré ne correspond pas au menu");
-				
+				break;				
 			}
 			groupe.afficherAffectations();
 		}
